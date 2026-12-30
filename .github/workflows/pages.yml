@@ -1,0 +1,33 @@
+name: Publish OnJ Fighter
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Unpack the site
+        run: |
+          cat pages.zip.part-00 pages.zip.part-01 > site.zip
+          unzip -tq site.zip
+          unzip -q site.zip -d public-site
+          test -s public-site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-site
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4
