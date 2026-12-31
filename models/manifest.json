@@ -405,7 +405,7 @@
       "sizeBytes": 6024672,
       "triangles": 53336,
       "durationSeconds": {
-        "Idle": 2.0,
+        "Idle": 2,
         "Walk": 0.8,
         "Charge": 1.2,
         "Charge_Hold": 0.8,
@@ -556,7 +556,7 @@
       ],
       "sizeBytes": 1505472,
       "durationSeconds": {
-        "Idle": 2.0,
+        "Idle": 2,
         "Walk": 0.733,
         "Charge": 1.2,
         "Charge_Hold": 0.6,
@@ -601,10 +601,10 @@
       "animations": [
         "Stadium_Loop"
       ],
-      "sizeBytes": 11417272,
+      "sizeBytes": 3143208,
       "triangles": 42952,
       "durationSeconds": {
-        "Stadium_Loop": 6.0
+        "Stadium_Loop": 6
       },
       "loopAnimation": "Stadium_Loop"
     }
